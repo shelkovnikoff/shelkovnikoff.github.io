@@ -8,47 +8,482 @@
         /* Базовые стили для страницы */
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; color: #333; margin: 0; padding: 20px; }
         .container { max-width: 1300px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); overflow-x: auto; }
-        
+
         /* Стили для заголовков и реквизитов */
         h1 { font-size: 20px; margin-bottom: 10px; color: #0066cc; }
         .requisites { font-size: 13px; color: #555; margin-bottom: 25px; line-height: 1.5; background: #f9f9f9; padding: 15px; border-radius: 6px; border-left: 4px solid #0066cc; }
-        
+
         /* Ссылка назад */
         .back-link { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #0066cc; font-weight: bold; }
         .back-link:hover { text-decoration: underline; }
-        
+
         /* Стили для таблицы */
         table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1000px; }
         th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: middle; }
         th { background-color: #f2f2f2; font-weight: 600; position: sticky; top: 0; z-index: 10; font-size: 12px; }
         tr:nth-child(even) { background-color: #fafafa; }
         tr:hover { background-color: #f1f5f9; }
-        
+
         /* Выравнивание цен по правому краю */
         .price { text-align: right; white-space: nowrap; }
-        
+
         /* Поле ввода количества */
         .qty-input { width: 70px; padding: 6px; border: 2px solid #b3d4ff; border-radius: 4px; text-align: center; font-size: 14px; font-weight: bold; color: #004499; }
         .qty-input:focus { border-color: #0066cc; outline: none; background-color: #f0f8ff; }
-        
+
         /* Кнопка для просмотра фото */
         .img-btn { display: inline-flex; align-items: center; justify-content: center; padding: 6px 8px; background: #e0f2fe; color: #0284c7; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 11px; transition: 0.2s; }
         .img-btn:hover { background: #bae6fd; color: #0369a1; }
-        
+
         /* Блок с итоговой суммой и формой заказа */
         .order-summary { margin-top: 30px; padding: 20px; background: #e6f2ff; border-radius: 8px; border: 1px solid #b3d4ff; }
         .total-price { font-size: 24px; font-weight: bold; color: #004499; margin-top: 5px; }
-        
+
         /* Кнопка отправки заявки */
         .checkout-btn { background-color: #0066cc; color: white; border: none; padding: 15px 30px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: background-color 0.3s; display: block; width: 100%; max-width: 300px; margin-top: 15px; margin-left: auto; }
         .checkout-btn:hover { background-color: #004499; }
         .checkout-hint { font-size: 12px; color: #666; margin-top: 8px; }
-        
+
         /* Блок с условиями доставки */
         .delivery-info { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-bottom: 20px; border-radius: 4px; font-size: 14px; color: #856404; }
-        
+
         /* Убираем красную обводку браузера при неверном вводе (используем свой JS для проверки) */
         input:invalid { box-shadow: none !important; outline: none !important; border-color: #ccc !important; }
+
+        /* MOBILE_TABLE_STYLES_START */
+
+        /* Горизонтальная прокрутка таблицы */
+        .table-wrapper {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-inline: contain;
+        }
+
+        /* Подсказка отображается только на узких экранах */
+        .mobile-scroll-hint {
+            display: none;
+            margin: 0 0 10px;
+            padding: 10px 12px;
+            color: #004499;
+            background: #e6f2ff;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        /*
+         * Столбцы не закрепляются:
+         * при горизонтальной прокрутке они движутся вместе с таблицей.
+         */
+
+        @media (max-width: 768px) {
+            body {
+                padding: 8px;
+            }
+
+            .container {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 12px;
+                overflow-x: clip;
+            }
+
+            .mobile-scroll-hint {
+                display: block;
+            }
+
+            h1 {
+                font-size: 18px;
+                line-height: 1.35;
+            }
+
+            .requisites {
+                padding: 12px;
+                font-size: 12px;
+                overflow-wrap: anywhere;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th,
+            td {
+                padding: 7px 8px;
+            }
+
+            .qty-input {
+                width: 60px;
+                min-height: 36px;
+            }
+
+            .img-btn {
+                min-height: 30px;
+            }
+
+            .total-price {
+                font-size: 21px;
+            }
+
+            .checkout-btn {
+                max-width: none;
+                margin-left: 0;
+            }
+        }
+
+        /* MOBILE_TABLE_STYLES_END */
+
+
+        /* PRODUCT_NAV_STYLES_START */
+
+        /* Столбец с номером товара */
+        .table-wrapper .row-number {
+            width: 44px;
+            min-width: 44px;
+            max-width: 44px;
+            box-sizing: border-box;
+            text-align: center;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .table-wrapper tbody .row-number {
+            color: #444;
+            background: #fff;
+            font-weight: 600;
+        }
+
+        .table-wrapper tbody tr:nth-child(even) .row-number {
+            background: #fafafa;
+        }
+
+        .table-wrapper tbody tr:hover .row-number {
+            background: #f1f5f9;
+        }
+
+        /* На мобильном закрепляем только номер строки */
+        @media (max-width: 768px) {
+            .table-wrapper tbody .row-number {
+                position: sticky;
+                left: 0;
+                z-index: 6;
+                box-shadow: 3px 0 5px rgba(0, 0, 0, 0.10);
+            }
+
+            .table-wrapper thead .row-number {
+                left: 0;
+                z-index: 16;
+                background: #f2f2f2;
+                box-shadow: 3px 0 5px rgba(0, 0, 0, 0.10);
+            }
+        }
+
+        /* Окно фотографии поверх страницы */
+        .photo-modal[hidden] {
+            display: none;
+        }
+
+        .photo-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.78);
+        }
+
+        .photo-modal__dialog {
+            position: relative;
+            width: min(100%, 1100px);
+            max-height: calc(100vh - 32px);
+            max-height: calc(100dvh - 32px);
+            overflow: auto;
+            box-sizing: border-box;
+            padding: 52px 16px 16px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .photo-modal__close {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: #e5e7eb;
+            color: #111827;
+            font-size: 30px;
+            line-height: 40px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .photo-modal__close:hover,
+        .photo-modal__close:focus {
+            background: #d1d5db;
+            outline: 2px solid #0066cc;
+            outline-offset: 2px;
+        }
+
+        .photo-modal__title {
+            margin: 0 45px 14px 0;
+            color: #222;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .photo-modal__image {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: calc(100vh - 155px);
+            max-height: calc(100dvh - 155px);
+            margin: 0 auto;
+            object-fit: contain;
+        }
+
+        body.photo-modal-open {
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .photo-modal {
+                padding: 8px;
+            }
+
+            .photo-modal__dialog {
+                max-height: calc(100vh - 16px);
+                max-height: calc(100dvh - 16px);
+                padding: 52px 10px 10px;
+                border-radius: 8px;
+            }
+
+            .photo-modal__title {
+                font-size: 14px;
+            }
+
+            .photo-modal__image {
+                max-height: calc(100vh - 145px);
+                max-height: calc(100dvh - 145px);
+            }
+        }
+
+        /* PRODUCT_NAV_STYLES_END */
+
+
+        /* WARM_THEME_START */
+        /* Тёплая спокойная палитра: бежевый, молочный и терракотовый */
+
+        body {
+            background-color: #f5f0e8;
+            color: #403a35;
+        }
+
+        .container {
+            background: #fffdf9;
+            border: 1px solid #e7ddd0;
+            box-shadow: 0 6px 22px rgba(82, 61, 43, 0.09);
+        }
+
+        h1 {
+            color: #8f4f39;
+        }
+
+        .back-link,
+        .requisites a,
+        .order-summary a {
+            color: #9c543b;
+        }
+
+        .requisites {
+            color: #62564c;
+            background: #faf5ed;
+            border-left-color: #b96f52;
+        }
+
+        table {
+            color: #403a35;
+        }
+
+        th,
+        td {
+            border-color: #e4d9cc;
+        }
+
+        th {
+            color: #51453c;
+            background-color: #eee4d7;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fcf9f4;
+        }
+
+        tr:hover {
+            background-color: #f7ede2;
+        }
+
+        /* Тёплый фон закреплённого номера строки */
+        .table-wrapper tbody .row-number {
+            color: #795548;
+            background: #fffdf9;
+        }
+
+        .table-wrapper tbody tr:nth-child(even) .row-number {
+            background: #fcf9f4;
+        }
+
+        .table-wrapper tbody tr:hover .row-number {
+            background: #f7ede2;
+        }
+
+        .table-wrapper thead .row-number {
+            color: #51453c;
+            background: #eee4d7;
+        }
+
+        .qty-input {
+            color: #784432;
+            background: #fffdfb;
+            border-color: #d8b49e;
+        }
+
+        .qty-input:focus {
+            border-color: #aa6248;
+            background-color: #fff8f1;
+            outline: 2px solid rgba(170, 98, 72, 0.16);
+        }
+
+        .img-btn {
+            color: #8d4e37;
+            background: #f8e9dd;
+        }
+
+        .img-btn:hover {
+            color: #713c2b;
+            background: #f0d7c5;
+        }
+
+        .order-summary {
+            background: #faf0e5;
+            border-color: #e4cbb7;
+        }
+
+        .total-price {
+            color: #884b35;
+        }
+
+        .checkout-btn {
+            color: #fff;
+            background-color: #a65f45;
+        }
+
+        .checkout-btn:hover {
+            background-color: #884932;
+        }
+
+        .checkout-hint {
+            color: #71645a;
+        }
+
+        .delivery-info {
+            color: #735a36;
+            background: #fbf3df;
+            border-left-color: #c99a55;
+        }
+
+        .mobile-scroll-hint {
+            color: #7c4b37;
+            background: #f8e9dd;
+        }
+
+        .photo-modal__dialog {
+            background: #fffdf9;
+        }
+
+        .photo-modal__title {
+            color: #51453c;
+        }
+
+        .photo-modal__close {
+            color: #694b3d;
+            background: #eee4d9;
+        }
+
+        .photo-modal__close:hover,
+        .photo-modal__close:focus {
+            background: #e3d2c3;
+            outline-color: #a65f45;
+        }
+
+        /* Сохраняем бледные акценты в заголовках колонок заказа */
+        th[style*="background-color: #e6f2ff"] {
+            color: #795548 !important;
+            background-color: #f2e2d4 !important;
+        }
+
+        /* WARM_THEME_END */
+
+
+        /* CLIENT_FORM_WARM_START */
+
+        /*
+         * Белая молочная карточка только для блока,
+         * внутри которого есть собственный заголовок h3.
+         * Блок «Итого» и контейнер кнопки не затрагиваются.
+         */
+        .order-summary > div[style]:has(> h3) {
+            background: #fffdf9 !important;
+            border-color: #e4d5c6 !important;
+            box-shadow: 0 3px 12px rgba(82, 61, 43, 0.05);
+        }
+
+        .order-summary input[type="text"],
+        .order-summary input[type="tel"],
+        .order-summary input[type="email"] {
+            color: #403a35;
+            background: #fffaf4;
+            border-color: #d8c5b4 !important;
+        }
+
+        .order-summary input[type="text"]::placeholder,
+        .order-summary input[type="tel"]::placeholder,
+        .order-summary input[type="email"]::placeholder {
+            color: #928276;
+        }
+
+        .order-summary input[type="text"]:focus,
+        .order-summary input[type="tel"]:focus,
+        .order-summary input[type="email"]:focus {
+            background: #fffdf9;
+            border-color: #b96f52 !important;
+            outline: 3px solid rgba(185, 111, 82, 0.16);
+        }
+
+        .order-summary h3 {
+            color: #795548;
+        }
+
+        .order-summary label {
+            color: #62564c !important;
+        }
+
+        .order-summary input[type="checkbox"] {
+            accent-color: #a65f45;
+        }
+
+        /* CLIENT_FORM_WARM_END */
+
     </style>
 </head>
 <body>
@@ -57,7 +492,7 @@
         <a href="../../contacts/" class="back-link">← Вернуться к контактам</a>
 
         <h1>Прейскурант на материалы для гибких окон</h1>
-        
+
         <!-- Блок с реквизитами ИП -->
         <div class="requisites">
             <b>Индивидуальный предприниматель Шелковников Николай Станиславович</b><br>
@@ -70,9 +505,14 @@
         </div>
 
         <!-- Таблица с товарами -->
-        <table>
+        <div class="mobile-scroll-hint">
+            На смартфоне проведите по таблице влево, чтобы увидеть цены и указать количество.
+        </div>
+        <div class="table-wrapper">
+            <table>
             <thead>
                 <tr>
+                    <th class="row-number" scope="col">№</th>
                     <th>Фото</th>
                     <th>Наименование</th>
                     <th>Ед.изм.</th>
@@ -85,46 +525,48 @@
             </thead>
             <tbody>
                 <!-- Готовая фурнитура -->
-                <tr><td></td><td><b>Фурнитура:</b> Молния, 120мм, Спираль №10, Белый</td><td>м.п</td><td class="price">65</td><td class="price">120,00</td><td class="price">7 800,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="7800.0" data-price-unit="120.0" data-unit="м.п" data-pkg="65"></td><td class="price row-total">0,00</td></tr>
-                <tr><td></td><td><b>Фурнитура:</b> Молния, 120мм, Спираль №10, Черный</td><td>м.п</td><td class="price">65</td><td class="price">120,00</td><td class="price">7 800,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="7800.0" data-price-unit="120.0" data-unit="м.п" data-pkg="65"></td><td class="price row-total">0,00</td></tr>
-                <tr><td></td><td><b>Фурнитура:</b> Окантовка, 60мм, Белый</td><td>м.п</td><td class="price">65</td><td class="price">45,00</td><td class="price">2 925,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="2925.0" data-price-unit="45.0" data-unit="м.п" data-pkg="65"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="1.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Фурнитура:</b> Окантовка, 60мм, Коричневый</td><td>м.п</td><td class="price">65</td><td class="price">45,00</td><td class="price">2 925,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="2925.0" data-price-unit="45.0" data-unit="м.п" data-pkg="65"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="2.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Фурнитура:</b> Окантовка, 60мм, Серый</td><td>м.п</td><td class="price">65</td><td class="price">45,00</td><td class="price">2 925,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="2925.0" data-price-unit="45.0" data-unit="м.п" data-pkg="65"></td><td class="price row-total">0,00</td></tr>
-                <tr><td></td><td><b>Фурнитура:</b> Ремешок фиксации, 1000мм, Черный</td><td>шт</td><td class="price">10</td><td class="price">150,00</td><td class="price">1 500,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="1500.0" data-price-unit="150.0" data-unit="шт" data-pkg="10"></td><td class="price row-total">0,00</td></tr>
-                
+                <tr><td class="row-number">1</td><td></td><td><b>Фурнитура:</b> Молния, 120мм, Спираль №10, Белый</td><td>м.п</td><td class="price">65</td><td class="price">120,00</td><td class="price">7 800,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="7800" data-price-unit="120" data-unit="м.п" data-pkg="65"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">2</td><td><a href="molniya-120mm-spiral-o10-chernyy.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Фурнитура:</b> Молния, 120мм, Спираль №10, Черный</td><td>м.п</td><td class="price">65</td><td class="price">120,00</td><td class="price">7 800,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="7800" data-price-unit="120" data-unit="м.п" data-pkg="65"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">3</td><td></td><td><b>Фурнитура:</b> Окантовка, 60мм, Белый</td><td>м.п</td><td class="price">65</td><td class="price">45,00</td><td class="price">2 925,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="2925" data-price-unit="45" data-unit="м.п" data-pkg="65"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">4</td><td><a href="okantovka-60mm-korichnevyy.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Фурнитура:</b> Окантовка, 60мм, Коричневый</td><td>м.п</td><td class="price">65</td><td class="price">45,00</td><td class="price">2 925,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="2925" data-price-unit="45" data-unit="м.п" data-pkg="65"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">5</td><td><a href="okantovka-60mm-seryy.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Фурнитура:</b> Окантовка, 60мм, Серый</td><td>м.п</td><td class="price">65</td><td class="price">45,00</td><td class="price">2 925,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="2925" data-price-unit="45" data-unit="м.п" data-pkg="65"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">6</td><td></td><td><b>Фурнитура:</b> Ремешок фиксации, 1000мм, Черный</td><td>шт</td><td class="price">10</td><td class="price">150,00</td><td class="price">1 500,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="1500" data-price-unit="150" data-unit="шт" data-pkg="10"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">7</td><td><a href="okantovka-s-ovalnym-lyuversom-60mm-korichnevyy.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Фурнитура:</b> Окантовка с овальным люверсом, 60мм, Коричневый</td><td>м.п</td><td class="price">10</td><td class="price">178,00</td><td class="price">1 780,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="1780" data-price-unit="178" data-unit="м.п" data-pkg="10"></td><td class="price row-total">0,00</td></tr>
                 <!-- Инструмент -->
-                <tr><td><a href="4.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Инструмент:</b> Круглая матрица + пуансон, Ø-10 мм</td><td>шт</td><td class="price">1</td><td class="price">4 060,00</td><td class="price">4 060,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="4060.0" data-price-unit="4060.0" data-unit="шт" data-pkg="1"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="5.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Инструмент:</b> Овальная матрица + пуансон, 42мм*22мм</td><td>шт</td><td class="price">1</td><td class="price">12 600,00</td><td class="price">12 600,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="12600.0" data-price-unit="12600.0" data-unit="шт" data-pkg="1"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="8.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Инструмент:</b> Пробойник круглый, Ø-10 мм</td><td>шт</td><td class="price">1</td><td class="price">1 960,00</td><td class="price">1 960,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="1960.0" data-price-unit="1960.0" data-unit="шт" data-pkg="1"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="3.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Инструмент:</b> Пробойник овальный, 42мм*22мм</td><td>шт</td><td class="price">1</td><td class="price">9 800,00</td><td class="price">9 800,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="9800.0" data-price-unit="9800.0" data-unit="шт" data-pkg="1"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="6.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Инструмент:</b> Пробойник прямоугольный, 27мм*8мм</td><td>шт</td><td class="price">1</td><td class="price">10 920,00</td><td class="price">10 920,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="10920.0" data-price-unit="10920.0" data-unit="шт" data-pkg="1"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="7.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Инструмент:</b> Прямоугольная матрица + пуансон, 27мм*8мм</td><td>шт</td><td class="price">1</td><td class="price">11 200,00</td><td class="price">11 200,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="11200.0" data-price-unit="11200.0" data-unit="шт" data-pkg="1"></td><td class="price row-total">0,00</td></tr>
-
+                <tr><td class="row-number">8</td><td><a href="kruglaya-matritsa-puanson-diametr-10-mm.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Инструмент:</b> Круглая матрица + пуансон, Ø-10 мм</td><td>шт</td><td class="price">1</td><td class="price">4 060,00</td><td class="price">4 060,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="4060" data-price-unit="4060" data-unit="шт" data-pkg="1"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">9</td><td><a href="ovalnaya-matritsa-puanson-42mm-22mm.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Инструмент:</b> Овальная матрица + пуансон, 42мм*22мм</td><td>шт</td><td class="price">1</td><td class="price">12 600,00</td><td class="price">12 600,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="12600" data-price-unit="12600" data-unit="шт" data-pkg="1"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">10</td><td><a href="proboynik-kruglyy-diametr-10-mm.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Инструмент:</b> Пробойник круглый, Ø-10 мм</td><td>шт</td><td class="price">1</td><td class="price">1 960,00</td><td class="price">1 960,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="1960" data-price-unit="1960" data-unit="шт" data-pkg="1"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">11</td><td><a href="proboynik-ovalnyy-42mm-22mm.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Инструмент:</b> Пробойник овальный, 42мм*22мм</td><td>шт</td><td class="price">1</td><td class="price">9 800,00</td><td class="price">9 800,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="9800" data-price-unit="9800" data-unit="шт" data-pkg="1"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">12</td><td><a href="proboynik-pryamougolnyy-27mm-8mm.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Инструмент:</b> Пробойник прямоугольный, 27мм*8мм</td><td>шт</td><td class="price">1</td><td class="price">10 920,00</td><td class="price">10 920,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="10920" data-price-unit="10920" data-unit="шт" data-pkg="1"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">13</td><td><a href="pryamougolnaya-matritsa-puanson-27mm-8mm.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Инструмент:</b> Прямоугольная матрица + пуансон, 27мм*8мм</td><td>шт</td><td class="price">1</td><td class="price">11 200,00</td><td class="price">11 200,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="11200" data-price-unit="11200" data-unit="шт" data-pkg="1"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">14</td><td><a href="leister-triac-at.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Инструмент:</b> Leister Triac AT</td><td>шт</td><td class="price">1</td><td class="price">93 210,00</td><td class="price">93 210,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="93210" data-price-unit="93210" data-unit="шт" data-pkg="1"></td><td class="price row-total">0,00</td></tr>
                 <!-- Люверсы и крепеж -->
-                <tr><td><a href="17.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Люверсы круглые, Ø-10, оцинкованные</td><td>шт</td><td class="price">1000</td><td class="price">2,50</td><td class="price">2 520,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="2520.0" data-price-unit="2.5" data-unit="шт" data-pkg="1000"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="18.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Люверсы овальные, 42мм*22мм, оцинкованные</td><td>шт</td><td class="price">800</td><td class="price">11,40</td><td class="price">9 100,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="9100.0" data-price-unit="11.4" data-unit="шт" data-pkg="800"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="19.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Люверсы прямоугольные, 27мм*8мм, оцинкованные</td><td>шт</td><td class="price">1000</td><td class="price">5,60</td><td class="price">5 600,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="5600.0" data-price-unit="5.6" data-unit="шт" data-pkg="1000"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="12.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Ремешок под люверс 27мм*8мм, Белый</td><td>шт</td><td class="price">100</td><td class="price">22,40</td><td class="price">2 240,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="2240.0" data-price-unit="22.4" data-unit="шт" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="10.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Ремешок под люверс 27мм*8мм, Коричневый</td><td>шт</td><td class="price">100</td><td class="price">22,40</td><td class="price">2 240,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="2240.0" data-price-unit="22.4" data-unit="шт" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="9.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Ремешок под люверс 27мм*8мм, Черный</td><td>шт</td><td class="price">100</td><td class="price">22,40</td><td class="price">2 240,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="2240.0" data-price-unit="22.4" data-unit="шт" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="16.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Скоба для люверса, высота 15мм</td><td>шт</td><td class="price">600</td><td class="price">15,90</td><td class="price">9 520,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="9520.0" data-price-unit="15.9" data-unit="шт" data-pkg="600"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="15.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Скоба поворотная металлическая</td><td>шт</td><td class="price">100</td><td class="price">58,80</td><td class="price">5 880,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="5880.0" data-price-unit="58.8" data-unit="шт" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="14.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Скоба поворотная пластик, Белый</td><td>шт</td><td class="price">100</td><td class="price">37,80</td><td class="price">3 780,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="3780.0" data-price-unit="37.8" data-unit="шт" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="11.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Скоба поворотная пластик, Коричневый</td><td>шт</td><td class="price">100</td><td class="price">37,80</td><td class="price">3 780,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="3780.0" data-price-unit="37.8" data-unit="шт" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="13.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Скоба поворотная пластик, Серый</td><td>шт</td><td class="price">100</td><td class="price">37,80</td><td class="price">3 780,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="3780.0" data-price-unit="37.8" data-unit="шт" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
-
+                <tr><td class="row-number">15</td><td><a href="lyuversy-kruglye-diametr-10-otsinkovannye.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Люверсы круглые, Ø-10, оцинкованные</td><td>шт</td><td class="price">1000</td><td class="price">2,50</td><td class="price">2 500,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="2500" data-price-unit="2.5" data-unit="шт" data-pkg="1000"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">16</td><td><a href="lyuversy-ovalnye-42mm-22mm-otsinkovannye.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Люверсы овальные, 42мм*22мм, оцинкованные</td><td>шт</td><td class="price">800</td><td class="price">11,40</td><td class="price">9 120,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="9120" data-price-unit="11.4" data-unit="шт" data-pkg="800"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">17</td><td><a href="lyuversy-pryamougolnye-27mm-8mm-otsinkovannye.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Люверсы прямоугольные, 27мм*8мм, оцинкованные</td><td>шт</td><td class="price">1000</td><td class="price">5,60</td><td class="price">5 600,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="5600" data-price-unit="5.6" data-unit="шт" data-pkg="1000"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">18</td><td><a href="remeshok-pod-lyuvers-27mm-8mm-belyy.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Ремешок под люверс 27мм*8мм, Белый</td><td>шт</td><td class="price">100</td><td class="price">22,40</td><td class="price">2 240,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="2240" data-price-unit="22.4" data-unit="шт" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">19</td><td><a href="remeshok-pod-lyuvers-27mm-8mm-korichnevyy.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Ремешок под люверс 27мм*8мм, Коричневый</td><td>шт</td><td class="price">100</td><td class="price">22,40</td><td class="price">2 240,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="2240" data-price-unit="22.4" data-unit="шт" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">20</td><td><a href="remeshok-pod-lyuvers-27mm-8mm-chernyy.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Ремешок под люверс 27мм*8мм, Черный</td><td>шт</td><td class="price">100</td><td class="price">22,40</td><td class="price">2 240,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="2240" data-price-unit="22.4" data-unit="шт" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">21</td><td><a href="skoba-dlya-lyuversa-vysota-15mm.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Скоба для люверса, высота 15мм</td><td>шт</td><td class="price">600</td><td class="price">15,90</td><td class="price">9 540,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="9540" data-price-unit="15.9" data-unit="шт" data-pkg="600"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">22</td><td><a href="skoba-povorotnaya-metallicheskaya.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Скоба поворотная металлическая</td><td>шт</td><td class="price">100</td><td class="price">58,80</td><td class="price">5 880,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="5880" data-price-unit="58.8" data-unit="шт" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">23</td><td><a href="skoba-povorotnaya-plastik-belyy.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Скоба поворотная пластик, Белый</td><td>шт</td><td class="price">100</td><td class="price">37,80</td><td class="price">3 780,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="3780" data-price-unit="37.8" data-unit="шт" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">24</td><td><a href="skoba-povorotnaya-plastik-korichnevyy.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Скоба поворотная пластик, Коричневый</td><td>шт</td><td class="price">100</td><td class="price">37,80</td><td class="price">3 780,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="3780" data-price-unit="37.8" data-unit="шт" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">25</td><td><a href="skoba-povorotnaya-plastik-seryy.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Скоба поворотная пластик, Серый</td><td>шт</td><td class="price">100</td><td class="price">37,80</td><td class="price">3 780,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="3780" data-price-unit="37.8" data-unit="шт" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">26</td><td><a href="plastina-otsinkovannaya-dlya-pvh-zavesy-200mm.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Пластина оцинкованная для ПВХ завесы, 200мм</td><td>шт</td><td class="price">50</td><td class="price">35,00</td><td class="price">1 750,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="1750" data-price-unit="35" data-unit="шт" data-pkg="50"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">27</td><td><a href="grebenka-otsinkovannaya-dlya-pvh-zavesy-1000mm.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Крепеж:</b> Гребенка оцинкованная для ПВХ завесы, 1000мм</td><td>шт</td><td class="price">10</td><td class="price">355,00</td><td class="price">3 550,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="3550" data-price-unit="355" data-unit="шт" data-pkg="10"></td><td class="price row-total">0,00</td></tr>
                 <!-- Материал -->
-                <tr><td></td><td><b>Материал:</b> ПВХ-тент 630гр/м2, 2500мм, 65м.п, Белый</td><td>м2</td><td class="price">163</td><td class="price">261,80</td><td class="price">42 542,50</td><td><input type="number" class="qty-input" min="0" value="0" data-price="42542.5" data-price-unit="261.8" data-unit="м2" data-pkg="163"></td><td class="price row-total">0,00</td></tr>
-                <tr><td></td><td><b>Материал:</b> ПВХ-тент 630гр/м2, 2500мм, 65м.п, Коричневый</td><td>м2</td><td class="price">163</td><td class="price">261,80</td><td class="price">42 542,50</td><td><input type="number" class="qty-input" min="0" value="0" data-price="42542.5" data-price-unit="261.8" data-unit="м2" data-pkg="163"></td><td class="price row-total">0,00</td></tr>
-                <tr><td></td><td><b>Материал:</b> ПВХ-тент 630гр/м2, 2500мм, 65м.п, Светло-серый</td><td>м2</td><td class="price">163</td><td class="price">261,80</td><td class="price">42 542,50</td><td><input type="number" class="qty-input" min="0" value="0" data-price="42542.5" data-price-unit="261.8" data-unit="м2" data-pkg="163"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="21.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Материал:</b> Гибкое стекло 700мкм, 140см, 40м.п</td><td>м2</td><td class="price">56</td><td class="price">323,40</td><td class="price">18 110,40</td><td><input type="number" class="qty-input" min="0" value="0" data-price="18110.4" data-price-unit="323.4" data-unit="м2" data-pkg="56"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="21.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Материал:</b> Гибкое стекло 700мкм, 180см, 40м.п</td><td>м2</td><td class="price">72</td><td class="price">323,40</td><td class="price">23 284,80</td><td><input type="number" class="qty-input" min="0" value="0" data-price="23284.8" data-price-unit="323.4" data-unit="м2" data-pkg="72"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="21.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Материал:</b> Гибкое стекло 700мкм, 200см, 50м.п</td><td>м2</td><td class="price">100</td><td class="price">323,40</td><td class="price">32 340,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="32340.0" data-price-unit="323.4" data-unit="м2" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="21.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Материал:</b> Гибкое стекло 700мкм, 240см, 40м.п</td><td>м2</td><td class="price">96</td><td class="price">323,40</td><td class="price">31 046,40</td><td><input type="number" class="qty-input" min="0" value="0" data-price="31046.4" data-price-unit="323.4" data-unit="м2" data-pkg="96"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="20.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Материал:</b> Тонированное стекло 700мкм, 140см, 50м.п</td><td>м2</td><td class="price">70</td><td class="price">371,00</td><td class="price">25 970,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="25970.0" data-price-unit="371.0" data-unit="м2" data-pkg="70"></td><td class="price row-total">0,00</td></tr>
-                <tr><td><a href="20.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Материал:</b> Тонированное стекло 700мкм, 180см, 50м.п</td><td>м2</td><td class="price">90</td><td class="price">371,00</td><td class="price">33 390,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="33390.0" data-price-unit="371.0" data-unit="м2" data-pkg="90"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">28</td><td></td><td><b>Материал:</b> ПВХ-тент 630гр/м2, 2500мм, 65м.п, Белый</td><td>м2</td><td class="price">163</td><td class="price">261,80</td><td class="price">42 673,40</td><td><input type="number" class="qty-input" min="0" value="0" data-price="42673.4" data-price-unit="261.8" data-unit="м2" data-pkg="163"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">29</td><td></td><td><b>Материал:</b> ПВХ-тент 630гр/м2, 2500мм, 65м.п, Коричневый</td><td>м2</td><td class="price">163</td><td class="price">261,80</td><td class="price">42 673,40</td><td><input type="number" class="qty-input" min="0" value="0" data-price="42673.4" data-price-unit="261.8" data-unit="м2" data-pkg="163"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">30</td><td></td><td><b>Материал:</b> ПВХ-тент 630гр/м2, 2500мм, 65м.п, Светло-серый</td><td>м2</td><td class="price">163</td><td class="price">261,80</td><td class="price">42 673,40</td><td><input type="number" class="qty-input" min="0" value="0" data-price="42673.4" data-price-unit="261.8" data-unit="м2" data-pkg="163"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">31</td><td><a href="gibkoe-steklo-700mkm-140sm-40m-p.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Материал:</b> Гибкое стекло 700мкм, 140см, 40м.п</td><td>м2</td><td class="price">56</td><td class="price">323,40</td><td class="price">18 110,40</td><td><input type="number" class="qty-input" min="0" value="0" data-price="18110.4" data-price-unit="323.4" data-unit="м2" data-pkg="56"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">32</td><td><a href="gibkoe-steklo-700mkm-140sm-40m-p.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Материал:</b> Гибкое стекло 700мкм, 180см, 40м.п</td><td>м2</td><td class="price">72</td><td class="price">323,40</td><td class="price">23 284,80</td><td><input type="number" class="qty-input" min="0" value="0" data-price="23284.8" data-price-unit="323.4" data-unit="м2" data-pkg="72"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">33</td><td><a href="gibkoe-steklo-700mkm-140sm-40m-p.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Материал:</b> Гибкое стекло 700мкм, 200см, 50м.п</td><td>м2</td><td class="price">100</td><td class="price">323,40</td><td class="price">32 340,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="32340" data-price-unit="323.4" data-unit="м2" data-pkg="100"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">34</td><td><a href="gibkoe-steklo-700mkm-140sm-40m-p.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Материал:</b> Гибкое стекло 700мкм, 240см, 40м.п</td><td>м2</td><td class="price">96</td><td class="price">323,40</td><td class="price">31 046,40</td><td><input type="number" class="qty-input" min="0" value="0" data-price="31046.4" data-price-unit="323.4" data-unit="м2" data-pkg="96"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">35</td><td><a href="tonirovannoe-steklo-700mkm-140sm-50m-p.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Материал:</b> Тонированное стекло 700мкм, 140см, 50м.п</td><td>м2</td><td class="price">70</td><td class="price">371,00</td><td class="price">25 970,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="25970" data-price-unit="371" data-unit="м2" data-pkg="70"></td><td class="price row-total">0,00</td></tr>
+                <tr><td class="row-number">36</td><td><a href="tonirovannoe-steklo-700mkm-140sm-50m-p.jpg" class="img-btn" target="_blank">👁 Фото</a></td><td><b>Материал:</b> Тонированное стекло 700мкм, 180см, 50м.п</td><td>м2</td><td class="price">90</td><td class="price">371,00</td><td class="price">33 390,00</td><td><input type="number" class="qty-input" min="0" value="0" data-price="33390" data-price-unit="371" data-unit="м2" data-pkg="90"></td><td class="price row-total">0,00</td></tr>
             </tbody>
         </table>
+        </div>
 
         <!-- Блок оформления заказа -->
         <div class="order-summary">
@@ -149,7 +591,7 @@
                     <input type="email" id="client-email" placeholder="Ваш e-mail *" style="flex: 1; min-width: 200px; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
                 </div>
                 <input type="text" id="client-address" placeholder="Адрес доставки (город, улица, дом, квартира)" style="width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 15px;">
-                
+
                 <!-- Чекбоксы согласия -->
                 <div style="font-size: 13px; color: #555;">
                     <label style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; cursor: pointer;">
@@ -174,6 +616,133 @@
     </div>
 
     <!-- Скрипт для расчетов и отправки формы -->
+
+    <!-- PHOTO_MODAL_START -->
+    <div
+        class="photo-modal"
+        id="photo-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="photo-modal-title"
+        hidden
+    >
+        <div class="photo-modal__dialog">
+            <button
+                type="button"
+                class="photo-modal__close"
+                id="photo-modal-close"
+                aria-label="Закрыть фотографию"
+                title="Закрыть"
+            >&times;</button>
+
+            <div
+                class="photo-modal__title"
+                id="photo-modal-title"
+            ></div>
+
+            <img
+                class="photo-modal__image"
+                id="photo-modal-image"
+                alt=""
+            >
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const modal = document.getElementById('photo-modal');
+            const dialog = modal.querySelector('.photo-modal__dialog');
+            const closeButton = document.getElementById(
+                'photo-modal-close'
+            );
+            const image = document.getElementById('photo-modal-image');
+            const title = document.getElementById('photo-modal-title');
+            const photoLinks = document.querySelectorAll(
+                'a.img-btn[href]'
+            );
+
+            let activePhotoLink = null;
+
+            function openPhoto(link, event) {
+                // Ctrl/Cmd/Shift сохраняют обычное поведение ссылки.
+                if (
+                    event.ctrlKey ||
+                    event.metaKey ||
+                    event.shiftKey ||
+                    event.altKey
+                ) {
+                    return;
+                }
+
+                event.preventDefault();
+                activePhotoLink = link;
+
+                const row = link.closest('tr');
+                const productName = row.cells[2].textContent.trim();
+                const imagePath = link.getAttribute('href');
+
+                title.textContent = productName;
+                image.alt = 'Фотография: ' + productName;
+                image.src = imagePath;
+
+                modal.hidden = false;
+                document.body.classList.add('photo-modal-open');
+                // Не переводим фокус на крестик автоматически:
+                // это исключает появление мигающего текстового курсора.
+            }
+
+            function closePhoto() {
+                if (modal.hidden) {
+                    return;
+                }
+
+                modal.hidden = true;
+                document.body.classList.remove('photo-modal-open');
+                image.removeAttribute('src');
+                image.alt = '';
+                title.textContent = '';
+
+                if (activePhotoLink) {
+                    activePhotoLink.focus();
+                }
+
+                activePhotoLink = null;
+            }
+
+            photoLinks.forEach(function (link) {
+                link.addEventListener('click', function (event) {
+                    openPhoto(link, event);
+                });
+            });
+
+            // Закрытие крестиком.
+            closeButton.addEventListener('click', closePhoto);
+
+            // Закрытие нажатием на затемнённый фон.
+            modal.addEventListener('click', function (event) {
+                if (event.target === modal) {
+                    closePhoto();
+                }
+            });
+
+            // Закрытие клавишей Escape.
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && !modal.hidden) {
+                    closePhoto();
+                }
+            });
+
+            // Удерживаем фокус внутри открытого окна.
+            modal.addEventListener('keydown', function (event) {
+                if (event.key === 'Tab') {
+                    event.preventDefault();
+                    closeButton.focus();
+                }
+            });
+        })();
+    </script>
+    <!-- PHOTO_MODAL_END -->
+
     <script>
         // Функция для форматирования чисел с пробелами (тысячи) и запятой (копейки)
         function formatMoney(amount) {
@@ -190,11 +759,11 @@
                 const pricePerUnit = parseFloat(this.dataset.price);
                 let qty = parseFloat(this.value);
                 if (isNaN(qty) || qty < 0) qty = 0;
-                
+
                 const rowTotal = pricePerUnit * qty;
                 const rowTotalCell = this.closest('tr').querySelector('.row-total');
                 rowTotalCell.textContent = formatMoney(rowTotal); // Обновляем сумму строки
-                
+
                 calculateGrandTotal(); // Пересчитываем общий итог
             });
         });
@@ -262,7 +831,7 @@
 
             // Подсчет итоговой суммы
             let outSum = calculateGrandTotal();
-            
+
             // Проверка на минимальную сумму заказа
             if (outSum < 30000) {
                 alert('Минимальная сумма заказа — 30 000,00 руб. Пожалуйста, добавьте товаров, чтобы сумма превысила этот порог.');
@@ -276,10 +845,10 @@
                 if (qty > 0) {
                     let tr = input.closest('tr');
                     // Берем текст из второй ячейки (Наименование)
-                    let name = tr.cells[1].textContent.replace('Фурнитура:', '').replace('Инструмент:', '').replace('Крепеж:', '').replace('Материал:', '').trim();
+                    let name = tr.cells[2].textContent.replace('Фурнитура:', '').replace('Инструмент:', '').replace('Крепеж:', '').replace('Материал:', '').trim();
                     let pricePerUnit = input.dataset.price;
                     let sum = (parseFloat(pricePerUnit) * qty).toFixed(2).replace('.', ',');
-                    
+
                     orderItems.push(`- ${name}%0D%0A  Кол-во: ${qty} ед. | Стоимость 1 ед.: ${pricePerUnit} руб. | Сумма: ${sum} руб.`);
                 }
             });
@@ -291,7 +860,7 @@
             emailBody += `Телефон: ${clientPhone}%0D%0A`;
             emailBody += `E-mail: ${clientEmail}%0D%0A`;
             emailBody += `Адрес доставки: ${clientAddress || 'Не указан'}%0D%0A%0D%0A`;
-            
+
             emailBody += "--- СОСТАВ ЗАЯВКИ ---%0D%0A";
             emailBody += orderItems.join("%0D%0A%0D%0A");
             emailBody += "%0D%0A----------------------------------------%0D%0A";
