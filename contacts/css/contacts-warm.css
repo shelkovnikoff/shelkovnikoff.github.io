@@ -1,0 +1,372 @@
+/*
+ * Тёплое оформление страницы контактов.
+ * Подключается после reset.css, style.css и brands.css.
+ * Цвета кнопок сохраняют узнаваемую палитру площадок.
+ */
+
+body {
+    background: #f5f0e8;
+    color: #403a35;
+}
+
+main {
+    padding: 30px 24px;
+    background: #fffdf9;
+    border: 1px solid #e7ddd0;
+    border-radius: 18px;
+    box-shadow: 0 8px 26px rgba(82, 61, 43, 0.10);
+}
+
+.avatar {
+    border: 4px solid #f0dfcf;
+    box-shadow: 0 4px 14px rgba(82, 61, 43, 0.12);
+}
+
+h1 {
+    color: #8f4f39;
+    letter-spacing: -0.02em;
+}
+
+main > p {
+    color: #71645a;
+}
+
+.button-stack {
+    margin-top: 24px;
+}
+
+.button-stack .button {
+    min-height: 56px;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    box-shadow: 0 2px 7px rgba(66, 48, 35, 0.08);
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        filter 0.18s ease;
+}
+
+.button-stack .button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(66, 48, 35, 0.15);
+    filter: none;
+}
+
+.button-stack .button:focus-visible {
+    outline: 3px solid #b96f52;
+    outline-offset: 3px;
+}
+
+.button-stack .button-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.button-stack .button .icon {
+    flex: 0 0 24px;
+}
+
+/* Маркировка канала или личного контакта */
+.contact-badge {
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding: 4px 8px;
+    border: 1px solid rgba(104, 73, 54, 0.18);
+    border-radius: 999px;
+    color: #624b3d;
+    background: rgba(255, 253, 249, 0.94);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.contact-badge-channel {
+    background: #f4e5d8;
+    color: #744b38;
+}
+
+.contact-badge-personal {
+    background: #fffaf1;
+    color: #5e554d;
+}
+
+/* Тёплая нейтральная кнопка электронной почты */
+.button-stack .button.button-email {
+    color: #51453c;
+    background: #eee4d7;
+    border-color: #dbc9b7;
+}
+
+/* Фирменные и узнаваемые цвета площадок */
+.button-stack .button.button-telegram {
+    color: #ffffff;
+    background: #229ed9;
+    border-color: #229ed9;
+}
+
+.button-stack .button.button-whatsapp {
+    color: #ffffff;
+    background: #075e54;
+    border-color: #075e54;
+}
+
+.button-stack .button.button-max {
+    color: #ffffff;
+    background: #6750d8;
+    border-color: #6750d8;
+}
+
+.button-stack .button.button-instagram {
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        #f58529 0%,
+        #dd2a7b 52%,
+        #8134af 100%
+    );
+    border-color: #dd2a7b;
+}
+
+.button-stack .button.button-threads {
+    color: #171717;
+    background: #fffdf9;
+    border-color: #292524;
+}
+
+.button-stack .button.button-yt {
+    color: #ffffff;
+    background: #ff0000;
+    border-color: #ff0000;
+}
+
+.button-stack .button.button-rutube {
+    color: #ffffff;
+    background: #292929;
+    border-color: #292929;
+}
+
+.button-stack .button.button-vk-video {
+    color: #ffffff;
+    background: #0077ff;
+    border-color: #0077ff;
+}
+
+.button-stack .button.button-dzen {
+    color: #171717;
+    background: #fffdf9;
+    border-color: #292524;
+}
+
+/* Запасной значок Threads, если SVG-файла нет */
+.icon-threads-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 12px;
+    color: currentColor;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+footer {
+    color: #827267;
+}
+
+footer a {
+    color: #9c543b;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+footer a:hover {
+    color: #7f422f;
+}
+
+@media (max-width: 640px) {
+    main {
+        padding: 24px 14px;
+        border-radius: 14px;
+    }
+
+    .button-stack .button {
+        min-height: 54px;
+    }
+
+    .contact-badge {
+        padding: 3px 7px;
+        font-size: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button-stack .button {
+        transition: none;
+    }
+
+    .button-stack .button:hover {
+        transform: none;
+    }
+}
+
+
+/* CONTACT_BADGES_THREADS_FIX_START */
+
+.button-stack .button .icon-threads {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin-right: 12px;
+    color: #171717;
+}
+
+/* Маркировка не растягивает текст кнопки */
+.button-stack .contact-badge {
+    min-width: 0;
+    padding: 4px 8px;
+    font-size: 10px;
+    line-height: 1.2;
+}
+
+.button-stack .button-label {
+    overflow-wrap: anywhere;
+}
+
+/* CONTACT_BADGES_THREADS_FIX_END */
+
+
+/* CONTACT_ICONS_HOVER_FIX_START */
+
+/* Threads: тёмная иконка на светлой кнопке */
+.button-stack .button.button-threads .icon-threads {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin-right: 12px;
+    color: #171717 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+}
+
+
+
+/* Threads и Дзен: обеспечиваем тёмный цвет текста и SVG */
+.button-stack .button.button-threads,
+.button-stack .button.button-dzen {
+    color: #171717 !important;
+}
+
+.button-stack .button.button-threads:hover,
+.button-stack .button.button-dzen:hover {
+    color: #171717 !important;
+}
+
+/* Общая мягкая тень при наведении — как у E-mail */
+.button-stack a.button:hover,
+.button-stack .button:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(82, 61, 43, 0.20) !important;
+    filter: none !important;
+}
+
+/* Нейтральный аккуратный фокус для клавиатурной навигации */
+.button-stack a.button:focus-visible,
+.button-stack .button:focus-visible {
+    outline: 3px solid #b96f52 !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 6px 16px rgba(82, 61, 43, 0.20) !important;
+}
+
+/* На мобильных устройствах не оставляем зависшего эффекта hover */
+@media (hover: none) {
+    .button-stack a.button:hover,
+    .button-stack .button:hover {
+        transform: none !important;
+        box-shadow: 0 2px 7px rgba(66, 48, 35, 0.08) !important;
+    }
+}
+
+/* Уважаем системную настройку уменьшения анимации */
+@media (prefers-reduced-motion: reduce) {
+    .button-stack a.button,
+    .button-stack .button {
+        transition: none !important;
+    }
+
+    .button-stack a.button:hover,
+    .button-stack .button:hover {
+        transform: none !important;
+    }
+}
+
+/* CONTACT_ICONS_HOVER_FIX_END */
+
+
+/* CONTACT_ICONS_RESTORE_START */
+
+/* YouTube: возвращаем исходный SVG без фильтров */
+.button-stack .button.button-yt img.icon {
+    filter: none !important;
+    opacity: 1 !important;
+}
+
+/*
+ * Более глубокий красный фон кнопки:
+ * исходная красная SVG-иконка снова различима.
+ */
+.button-stack .button.button-yt {
+    color: #ffffff !important;
+    background: #c90000 !important;
+    border-color: #b50000 !important;
+}
+
+.button-stack .button.button-yt:hover {
+    color: #ffffff !important;
+    background: #b50000 !important;
+    border-color: #a30000 !important;
+}
+
+/* Threads: фиксированные размеры и тёмный цвет */
+.button-stack .button.button-threads img.icon.icon-threads {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    flex: 0 0 24px;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px;
+    min-height: 24px;
+    margin-right: 12px;
+    color: #171717 !important;
+    background: transparent !important;
+    border: 0 !important;
+    filter: none !important;
+    object-fit: contain;
+}
+
+.button-stack .button.button-threads {
+    color: #171717 !important;
+    background: #fffdf9 !important;
+    border-color: #292524 !important;
+}
+
+.button-stack .button.button-threads:hover {
+    color: #171717 !important;
+    background: #f8eee3 !important;
+    border-color: #171717 !important;
+}
+
+/* Единая мягкая тень и лёгкое приподнимание при наведении */
+.button-stack a.button:hover,
+.button-stack .button:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(82, 61, 43, 0.20) !important;
+}
+
+/* CONTACT_ICONS_RESTORE_END */
+

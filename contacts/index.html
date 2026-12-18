@@ -18,7 +18,7 @@
     <link rel="icon" type="image/png" href="images/avatar.png">
 
     <!-- Meta Description -->
-    <meta name="description" content="Все мои контакты и площадки в одном месте: e-mail, Telegram, WhatsApp, MAX, Instagram, YouTube, RuTube, Wibes и Дзен.">
+    <meta name="description" content="Все мои контакты и площадки в одном месте: e-mail, Telegram, WhatsApp, MAX, Instagram, Threads, YouTube, RuTube, VK Видео и Дзен.">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://shelkovnikov.expert/contacts">
@@ -47,6 +47,7 @@
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/brands.css">
+    <link rel="stylesheet" href="css/contacts-warm.css">
 
     <!-- LittleLink Extended Stylesheet (Optional) -->
     <!-- <link rel="stylesheet" href="css/brands-extended.css"> -->
@@ -64,66 +65,155 @@
 
             <p>Все мои контакты и площадки в одном месте</p>
 
-            <nav class="button-stack" aria-label="Links">
-
+            <nav class="button-stack" aria-label="Контакты и площадки">
               <!-- ===== Контакты ===== -->
 
-              <!-- E-mail -->
-              <a class="button button-default" href="mailto:shelkovnikov.expert@gmail.com">
-                <img class="icon" aria-hidden="true" src="images/icons/generic-email.svg" alt="Email Icon">E-mail
+              <!-- E-mail: личный контакт -->
+              <a
+                class="button button-email"
+                href="mailto:shelkovnikov.expert@gmail.com"
+              >
+                <img class="icon" aria-hidden="true" src="images/icons/generic-email.svg" alt="">
+                <span class="button-label">E-mail</span>
               </a>
 
-              <!-- Telegram -->
-              <a class="button button-telegram" href="https://t.me/shelkovnikov_expert" target="_blank" rel="noopener">
-                <img class="icon" aria-hidden="true" src="images/icons/telegram.svg" alt="Telegram Logo">Telegram
+              <!-- Telegram: канал -->
+              <a
+                class="button button-telegram"
+                href="https://t.me/shelkovnikov_expert"
+                target="_blank"
+                rel="noopener"
+                data-contact-type="channel"
+              >
+                <img class="icon" aria-hidden="true" src="images/icons/telegram.svg" alt="">
+                <span class="button-label">Telegram</span>
+                <span class="contact-badge contact-badge-channel">Комьюнити</span>
               </a>
 
-              <!-- WhatsApp -->
-              <a class="button button-whatsapp" href="https://wa.me/message/45WVT2NXD6VIM1" target="_blank" rel="noopener">
-                <img class="icon" aria-hidden="true" src="images/icons/whatsapp.svg" alt="WhatsApp Logo">WhatsApp
+              <!-- Telegram: личный контакт -->
+              <a
+                class="button button-telegram"
+                href="https://t.me/nick_shelkovnikov"
+                target="_blank"
+                rel="noopener"
+                data-contact-type="personal"
+              >
+                <img class="icon" aria-hidden="true" src="images/icons/telegram.svg" alt="">
+                <span class="button-label">Telegram</span>
+                <span class="contact-badge contact-badge-personal">Личный</span>
               </a>
 
-              <!-- MAX -->
-              <a class="button button-default" href="https://max.ru/channel_shelkovnikov_expert" target="_blank" rel="noopener">
-                <img class="icon" aria-hidden="true" src="images/icons/max.svg" alt="MAX Logo">MAX
+              <!-- WhatsApp: личный контакт -->
+              <a
+                class="button button-whatsapp"
+                href="https://wa.me/message/45WVT2NXD6VIM1"
+                target="_blank"
+                rel="noopener"
+                data-contact-type="personal"
+              >
+                <img class="icon" aria-hidden="true" src="images/icons/whatsapp.svg" alt="">
+                <span class="button-label">WhatsApp</span>
+                <span class="contact-badge contact-badge-personal">Личный</span>
+              </a>
+
+              <!-- WhatsApp: канал -->
+              <a
+                class="button button-whatsapp"
+                href="https://chat.whatsapp.com/GWoCFHg9wcc3CGs8UJ9m2r?s=sh&amp;p=i&amp;iam=2"
+                target="_blank"
+                rel="noopener"
+                data-contact-type="channel"
+              >
+                <img class="icon" aria-hidden="true" src="images/icons/whatsapp.svg" alt="">
+                <span class="button-label">WhatsApp</span>
+                <span class="contact-badge contact-badge-channel">Комьюнити</span>
+              </a>
+
+              <!-- MAX: канал -->
+              <a
+                class="button button-max"
+                href="https://max.ru/channel_shelkovnikov_expert"
+                target="_blank"
+                rel="noopener"
+                data-contact-type="channel"
+              >
+                <img class="icon" aria-hidden="true" src="images/icons/max.svg" alt="">
+                <span class="button-label">MAX</span>
+                <span class="contact-badge contact-badge-channel">Комьюнити</span>
               </a>
 
               <!-- ===== Соцсети ===== -->
 
               <!-- Instagram -->
-              <a class="button button-instagram" href="https://www.instagram.com/shelkovnikov.expert" target="_blank" rel="noopener">
-                <img class="icon" aria-hidden="true" src="images/icons/instagram.svg" alt="Instagram Logo">Instagram
+              <a
+                class="button button-instagram"
+                href="https://www.instagram.com/shelkovnikov.expert"
+                target="_blank"
+                rel="noopener"
+              >
+                <img class="icon" aria-hidden="true" src="images/icons/instagram.svg" alt="">
+                <span class="button-label">Instagram</span>
+              </a>
+
+              <!-- Threads -->
+              <a
+                class="button button-threads"
+                href="https://www.threads.com/@shelkovnikov.expert?igshid=NTc4MTIwNjQ2YQ=="
+                target="_blank"
+                rel="noopener"
+              >
+
+                <img class="icon icon-threads" aria-hidden="true" src="images/icons/threads.svg?v=3" alt="">
+                <span class="button-label">Threads</span>
               </a>
 
               <!-- ===== Видео ===== -->
 
               <!-- YouTube -->
-              <a class="button button-yt" href="https://youtube.com/@shelkovnikov.expert" target="_blank" rel="noopener">
-                <img class="icon" aria-hidden="true" src="images/icons/youtube.svg" alt="YouTube Logo">YouTube
+              <a
+                class="button button-yt"
+                href="https://youtube.com/@shelkovnikov.expert"
+                target="_blank"
+                rel="noopener"
+              >
+                <img class="icon" aria-hidden="true" src="images/icons/youtube.svg" alt="">
+                <span class="button-label">YouTube</span>
               </a>
 
               <!-- RuTube -->
-              <a class="button button-default" href="https://rutube.ru/u/shelkovnikovexpert/" target="_blank" rel="noopener">
-                <img class="icon" aria-hidden="true" src="images/icons/rutube.svg" alt="RuTube Logo">RuTube
+              <a
+                class="button button-rutube"
+                href="https://rutube.ru/u/shelkovnikovexpert/"
+                target="_blank"
+                rel="noopener"
+              >
+                <img class="icon" aria-hidden="true" src="images/icons/rutube.svg" alt="">
+                <span class="button-label">RuTube</span>
               </a>
 
               <!-- VK Видео -->
-              <a class="button button-default" href="https://vkvideo.ru/@shelkovnikov.expert" target="_blank" rel="noopener">
-                <img class="icon" aria-hidden="true" src="images/icons/vk-video.svg" alt="VK Video Logo">VK Видео
-              </a>
-
-              <!-- Wibes -->
-              <a class="button button-default" href="https://wibes.ru/author/776797" target="_blank" rel="noopener">
-                <img class="icon" aria-hidden="true" src="images/icons/wibes.svg" alt="Wibes Logo">Wibes
+              <a
+                class="button button-vk-video"
+                href="https://vkvideo.ru/@shelkovnikov.expert"
+                target="_blank"
+                rel="noopener"
+              >
+                <img class="icon" aria-hidden="true" src="images/icons/vk-video.svg" alt="">
+                <span class="button-label">VK Видео</span>
               </a>
 
               <!-- ===== Блоги и медиа ===== -->
 
               <!-- Дзен -->
-              <a class="button button-default" href="https://dzen.ru/id/689b1f4a66d0262d44a73293" target="_blank" rel="noopener">
-                <img class="icon" aria-hidden="true" src="images/icons/dzen.svg" alt="Dzen Logo">Дзен
+              <a
+                class="button button-dzen"
+                href="https://dzen.ru/id/689b1f4a66d0262d44a73293"
+                target="_blank"
+                rel="noopener"
+              >
+                <img class="icon" aria-hidden="true" src="images/icons/dzen.svg" alt="">
+                <span class="button-label">Дзен</span>
               </a>
-
             </nav>
           </main>
 
