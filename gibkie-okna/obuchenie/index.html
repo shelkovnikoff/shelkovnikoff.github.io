@@ -1629,6 +1629,85 @@
 
         /* FINAL_PHOTO_LAYOUT_END */
 
+
+        /* MOBILE_CTA_LAYOUT_FIX_START */
+
+        @media (max-width: 720px) {
+            .mobile-contact-panel {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+                align-items: stretch;
+                padding: 14px;
+            }
+
+            .mobile-contact-info {
+                display: flex;
+                align-items: baseline;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 4px 8px;
+                min-width: 0;
+                text-align: center;
+            }
+
+            .mobile-contact-info strong,
+            .mobile-contact-info span {
+                min-width: 0;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            .mobile-contact-info strong {
+                font-size: 16px;
+            }
+
+            .mobile-contact-info span {
+                font-size: 12px;
+                line-height: 1.4;
+            }
+
+            .mobile-contact-panel .button {
+                width: 100%;
+                min-width: 0;
+                min-height: 48px;
+                padding: 12px 16px;
+                white-space: normal;
+                overflow-wrap: anywhere;
+                line-height: 1.35;
+                text-align: center;
+            }
+
+            body.show-mobile-contact {
+                padding-bottom: 158px;
+            }
+        }
+
+        /* На смартфонах пошире возвращаем компактную одну строку. */
+        @media (min-width: 430px) and (max-width: 720px) {
+            .mobile-contact-panel {
+                grid-template-columns: minmax(110px, 0.8fr) minmax(0, 1.2fr);
+                align-items: center;
+                gap: 12px;
+            }
+
+            .mobile-contact-info {
+                display: block;
+                text-align: left;
+            }
+
+            .mobile-contact-info strong,
+            .mobile-contact-info span {
+                display: block;
+            }
+
+            body.show-mobile-contact {
+                padding-bottom: 116px;
+            }
+        }
+
+        /* MOBILE_CTA_LAYOUT_FIX_END */
+
     </style>
 </head>
 
